@@ -1,0 +1,12 @@
+{
+  "s": {"zh":"三维场景","en":"3D worlds","tip":{"zh":"看前景如何遮挡远景。换一个机位，还能判断物体间的距离吗？","en":"Watch the foreground occlude the distance. Does the space still make sense as the camera moves?"}},
+  "m": {"zh":"动画短片","en":"Motion","tip":{"zh":"找一次动作开始前的预备和结束后的停顿。去掉这两拍会怎样？","en":"Find anticipation and follow-through. How would the motion feel without them?"}},
+  "c": {"zh":"代码与建模","en":"Rendering","tip":{"zh":"区分造型、材质和光线的作用。先简化哪一层最不影响辨识？","en":"Separate form, material and lighting. Which could you simplify first without losing recognition?"}},
+  "a": {"zh":"声音与音乐","en":"Sound","tip":{"zh":"先闭眼听一次，再对照画面找声音引发期待或转折的位置。","en":"Listen once with eyes closed. Then look for the moment when sound anticipates a change."}},
+  "v": {"zh":"视听理解","en":"Perception","tip":{"zh":"逐一核对声画线索。哪些判断有直接依据，哪些只是推测？","en":"Check the sound and visual cues. Which conclusions are directly supported?"}},
+  "e": {"zh":"剪辑叙事","en":"Editing","tip":{"zh":"找出第一个切点。它跟着动作、语义还是声音变化？","en":"Find the first cut. Is it motivated by motion, meaning or a change in sound?"}},
+  "g": {"zh":"游戏互动","en":"Play","tip":{"zh":"观察每次输入后的反馈。画面能让新玩家直接理解目标和失败原因吗？","en":"Track one input to its feedback. Can a new player read the goal and a failed attempt?"}},
+  "u": {"zh":"产品设计","en":"Design","tip":{"zh":"快速扫一眼画面，再说出最重要的功能。视觉顺序和操作顺序一致吗？","en":"Glance at the design and name the main action. Does visual order match the task?"}},
+  "r": {"zh":"模拟与科学","en":"Simulation","tip":{"zh":"找出变量和不变量。先区分直观演示与经过校准的模型。","en":"Identify what changes and what stays fixed. Check whether the simulation is calibrated."}},
+  "f": {"zh":"对照实测","en":"Experiments","tip":{"zh":"核对输入、工具、时间和重试次数，留意缺少哪项信息会改变结论。","en":"Compare inputs, tools, time and retries. Which missing detail could change the result?"}}
+}

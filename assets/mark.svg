@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="#ffd15a">
+  <path id="ray" d="M22 0h4l-1 16 6-15 4 2-8 15 13-11 3 4-15 11 18-5 1 5-20 3-5 1z" transform="translate(1 1) scale(.96)"/>
+  <use href="#ray" transform="rotate(90 24 24)"/><use href="#ray" transform="rotate(180 24 24)"/><use href="#ray" transform="rotate(270 24 24)"/>
+  <circle cx="24" cy="24" r="8"/>
+</svg>

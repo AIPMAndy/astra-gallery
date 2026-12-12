@@ -1,0 +1,134 @@
+[
+  {
+    "type": "official",
+    "zh": "发布介绍与示例",
+    "en": "Model announcement and examples",
+    "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+  },
+  {
+    "type": "official",
+    "zh": "在 ChatGPT 里上手",
+    "en": "Getting started in ChatGPT",
+    "url": "https://learn.chatgpt.com/docs/whats-new/gpt-63-astra"
+  },
+  {
+    "type": "official",
+    "zh": "怎样安排较长的任务",
+    "en": "Planning long-running tasks",
+    "url": "https://learn.chatgpt.com/docs/long-running-work"
+  },
+  {
+    "type": "official",
+    "zh": "开发者使用指南",
+    "en": "Developer guide",
+    "url": "https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra"
+  },
+  {
+    "type": "official",
+    "zh": "模型规格与接口",
+    "en": "Model reference",
+    "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+  },
+  {
+    "type": "official",
+    "zh": "持续推理的使用方式",
+    "en": "Persistent reasoning",
+    "url": "https://developers.openai.com/api/docs/guides/persistent-reasoning"
+  },
+  {
+    "type": "official",
+    "zh": "如何让模型理解视频",
+    "en": "Working with video",
+    "url": "https://developers.openai.com/api/docs/guides/tools-video-understanding"
+  },
+  {
+    "type": "official",
+    "zh": "如何输入和分析声音",
+    "en": "Working with audio",
+    "url": "https://developers.openai.com/api/docs/guides/audio-understanding"
+  },
+  {
+    "type": "official",
+    "zh": "版本变化记录",
+    "en": "ChatGPT release notes",
+    "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+  },
+  {
+    "type": "official",
+    "zh": "系统卡与评估边界",
+    "en": "System card and evaluations",
+    "url": "https://deploymentsafety.openai.com/gpt-6-3-astra"
+  },
+  {
+    "type": "code",
+    "zh": "查找 C++ 动画样式示例",
+    "en": "Browse C++ animation styles",
+    "url": "https://github.com/petergpt/cpp-3d-styles"
+  },
+  {
+    "type": "code",
+    "zh": "用同一任务比较编程助手",
+    "en": "Compare coding agents on fixed briefs",
+    "url": "https://github.com/RezAIT00/agent-demos"
+  },
+  {
+    "type": "code",
+    "zh": "Codex 命令行工具",
+    "en": "Codex command line",
+    "url": "https://github.com/openai/codex"
+  },
+  {
+    "type": "code",
+    "zh": "用 Manim 表达数学与物理",
+    "en": "Math and physics animation with Manim",
+    "url": "https://github.com/HarleyCoops/Math-To-Manim"
+  },
+  {
+    "type": "code",
+    "zh": "查看故事写作的评价方法",
+    "en": "Evaluating stories with required elements",
+    "url": "https://github.com/lechmazur/writing"
+  },
+  {
+    "type": "code",
+    "zh": "尝试词义分组测评",
+    "en": "Word-grouping benchmarks",
+    "url": "https://github.com/lechmazur/nyt-connections"
+  },
+  {
+    "type": "code",
+    "zh": "骑行鹈鹕三维测试",
+    "en": "The 3D cycling pelican test",
+    "url": "https://github.com/niaonao/pelecanus"
+  },
+  {
+    "type": "review",
+    "zh": "按任务比较模型成本",
+    "en": "Artificial Analysis on task cost",
+    "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
+  },
+  {
+    "type": "review",
+    "zh": "对照不同任务下的评测结果",
+    "en": "Vals AI benchmark breakdown",
+    "url": "https://www.vals.ai/models/openai_gpt-6.3-astra"
+  },
+  {
+    "type": "review",
+    "zh": "从产品工作看版本差异",
+    "en": "A product perspective on the upgrade",
+    "url": "https://www.lennysnewsletter.com/p/i-hated-gpt-62-gpt-63-astra-changed"
+  },
+  {
+    "type": "review",
+    "zh": "Every 团队的实际试用",
+    "en": "Hands-on review by Every",
+    "url": "https://every.to/vibe-check/gpt-6-3"
+  },
+  {
+    "type": "review",
+    "zh": "开发者的使用体验",
+    "en": "Flavio Copes on working with Astra",
+    "url": "https://flaviocopes.com/gpt-6-3-astra/"
+  }
+]

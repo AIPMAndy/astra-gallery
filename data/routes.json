@@ -1,0 +1,70 @@
+[
+  {
+    "id": "world",
+    "zh": "从一张图到一座城",
+    "en": "Building worlds",
+    "intro": {
+      "zh": "沿着镜头进入历史建筑、古代街市和虚拟社区。留意视点移动后，哪些细节才显出空间的深度。",
+      "en": "Move through architecture, a scroll and a virtual neighborhood. Which details only reveal depth when the camera moves?"
+    },
+    "ids": [
+      "2131535183144996911",
+      "2131468152685121921",
+      "2131470229683548483",
+      "2131504339529384133",
+      "2131538684738421025",
+      "2131484345588412811"
+    ]
+  },
+  {
+    "id": "music",
+    "zh": "听见画面",
+    "en": "Seeing sound",
+    "intro": {
+      "zh": "先听一段旋律怎样决定剪辑，再听语调、球声与海浪。试着闭眼猜一次画面的转折。",
+      "en": "Start with a cut on a melody. Follow a voice, a racket and the ocean. Can you hear the change before you see it?"
+    },
+    "ids": [
+      "2131499393945899177",
+      "2131523524737286512",
+      "2131470822183444771",
+      "2131479218890694760",
+      "2131504597432946922",
+      "2131486529419964619"
+    ]
+  },
+  {
+    "id": "render",
+    "zh": "代码造景",
+    "en": "Landscapes in code",
+    "intro": {
+      "zh": "从装得进口袋的汇编演示到长镜头。比较不同规模下，代码能替美术解决哪些问题。",
+      "en": "From a tiny assembly demo to a long camera move, trace how code creates texture, light and scale."
+    },
+    "ids": [
+      "2131492760255369600",
+      "2131537806073684464",
+      "2131519395314925694",
+      "2131530777359700018",
+      "2131537596882825381",
+      "2131498828822085869"
+    ]
+  },
+  {
+    "id": "motion",
+    "zh": "让世界动起来",
+    "en": "Simulated worlds",
+    "intro": {
+      "zh": "跟着列车、鱼群和行星改变观察尺度。先找清规则，再观察系统如何随时间变化。",
+      "en": "Follow trains, marine life and the early universe. Look for a rule, then watch the system evolve."
+    },
+    "ids": [
+      "2131480908460957867",
+      "2131511624758669562",
+      "2131476340490580220",
+      "2131471744556802165",
+      "2131517420846424520",
+      "2131476360766075333"
+    ]
+  }
+]
