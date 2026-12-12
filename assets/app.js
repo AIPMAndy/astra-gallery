@@ -38,7 +38,8 @@ const pad = (n) => String(n).padStart(2, '0');
 const duration = (n) => pad(Math.floor(n / 60)) + ':' + pad(Math.floor(n % 60));
 const uniq = (arr) => [...new Set(arr)];
 const origin = 'https://astra-gallery.andyaipm.chatgpt.site/';
-const clone = 'git clone ' + origin + 'git/awesome-gpt-6.3-astra';
+const github = 'https://github.com/AIPMAndy/astra-gallery';
+const clone = 'git clone ' + github + '.git';
 const get = (key, fallback) => {
   try {
     return JSON.parse(localStorage.getItem('andy-astra-' + key)) ?? fallback;
@@ -167,7 +168,9 @@ function chrome() {
   $('footer').innerHTML =
     '<span>© 2026 Andy · ' +
     t('独立整理，与 OpenAI 无隶属关系', 'Independent project, unaffiliated with OpenAI') +
-    '</span><div><a href="#about">' +
+    '</span><div>' +
+    ext(github, 'GitHub', 'link') +
+    '<a href="#about">' +
     t('来源与许可', 'Sources & license') +
     '</a><a href="#report">' +
     t('更正或撤下', 'Corrections & removal') +
@@ -529,7 +532,9 @@ function about() {
       'Curated by Andy. Site code, four procedural animations and original exercises are MIT licensed. Rights in external posts and media stay with their respective holders.',
     ) +
     '</p>' +
-    '<div class="action"><a class="btn primary" href="' +
+    '<div class="action">' +
+    ext(github, 'GitHub', 'btn primary') +
+    '<a class="btn" href="' +
     origin +
     'source.zip">' +
     t('下载源码 ZIP', 'Source ZIP') +
@@ -537,11 +542,12 @@ function about() {
     t('作品数据', 'Works') +
     ' JSON ↓</a></div>' +
     '<h3>' +
-    t('只读 Git 仓库', 'Read-only Git repository') +
+    t('从 GitHub 克隆', 'Clone from GitHub') +
     '</h3><code>' +
     clone +
     '</code><div class="action">' +
     copy('clone', t('复制克隆命令', 'Copy clone command')) +
+    ext(github + '/issues/new?template=submit.md', t('推荐案例', 'Suggest a post'), 'btn') +
     '</div>' +
     '<div class="box"><h3>' +
     t('收录方法', 'How entries were selected') +
@@ -563,9 +569,8 @@ function about() {
       'Flowith CC0',
       'btn',
     ) +
-    '<a class="btn" href="SOURCES.md">' +
-    t('来源明细', 'Provenance') +
-    '</a><a href="#report" class="btn">' +
+    ext(github + '/blob/main/SOURCES.md', t('来源明细', 'Provenance'), 'btn') +
+    '<a href="#report" class="btn">' +
     t('更正或撤下', 'Request removal') +
     '</a></div></div>'
   );
@@ -581,10 +586,15 @@ function report(w) {
     '</p><div class="box"><code>' +
     esc(reportText(w)) +
     '</code></div><div class="action">' +
+    ext(
+      github + '/issues/new?template=correction.md',
+      t('在 GitHub 上反馈', 'Open a GitHub issue'),
+      'btn primary',
+    ) +
     copy('report', t('复制模板', 'Copy request')) +
     ext('https://x.com/AIPMAndy', '@AIPMAndy', 'btn') +
     '</div><p class="dim">' +
-    t('复制只生成文字，不会自动发送。', 'Copying never sends a message.') +
+    t('GitHub 反馈公开可见。复制模板不会自动发送。', 'GitHub issues are public. Copying does not send a message.') +
     '</p>'
   );
 }

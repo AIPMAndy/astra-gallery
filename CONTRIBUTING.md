@@ -1,6 +1,6 @@
 # 补充案例与更正 / Contributing
 
-请提供公开原帖、发布账号、使用 GPT-6.3 Astra 的文字依据，以及一句推荐理由。署名更正、失效链接或撤下请求请给出公开地址和希望的处理方式，可用[联系模板](https://astra-gallery.andyaipm.chatgpt.site/#report)。请不要上传他人的素材、私人信息或凭据。
+[推荐案例](https://github.com/AIPMAndy/astra-gallery/issues/new?template=submit.md)时，请提供公开原帖、发布账号、使用 GPT-6.3 Astra 的文字依据，以及一句推荐理由。署名更正、失效链接或撤下请求请给出公开地址和希望的处理方式，可使用[更正或撤下模板](https://github.com/AIPMAndy/astra-gallery/issues/new?template=correction.md)或[联系 Andy](https://astra-gallery.andyaipm.chatgpt.site/#report)。请不要上传他人的素材、私人信息或凭据。
 
 ## 增加案例
 
@@ -26,7 +26,7 @@ node scripts/compare.mjs /path/to/reference.json
 
 ## 发布
 
-在已审查、已提交的干净仓库中运行 `sh scripts/release.sh`。它把网页、数据、说明与源代码压缩包输出到新的 `dist/`。自行部署前，把页面与文档中的站点地址改为自己的托管地址。
+在已审查、已提交的干净仓库中运行 `sh scripts/release.sh`。它把网页、数据、说明与源代码压缩包输出到新的 `dist/`。自行部署前，把页面与文档中的站点地址、GitHub 仓库链接和联系账号改为自己的信息。
 
 需要提供只读 Git 镜像时，可在专用于公开发布的仓库执行 `sh scripts/mirror.sh`。该脚本会发布当前提交可达的全部 Git 历史，包括历史文件和提交者邮箱。请先确认这些内容可以公开，私有仓库不要运行此步骤。
 

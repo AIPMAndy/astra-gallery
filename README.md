@@ -2,7 +2,7 @@
 
 **175 个案例 · 124 个发布账号 · 10 个主题 · 30 组双语练习 · 22 条延伸资料**
 
-[在线浏览](https://astra-gallery.andyaipm.chatgpt.site/) · [作品索引](CATALOG.md) · [原创练习](EXERCISES.md) · [资料库](RESOURCES.md) · [源码 ZIP](https://astra-gallery.andyaipm.chatgpt.site/source.zip)
+[在线浏览](https://astra-gallery.andyaipm.chatgpt.site/) · [GitHub](https://github.com/AIPMAndy/astra-gallery) · [作品索引](CATALOG.md) · [原创练习](EXERCISES.md) · [资料库](RESOURCES.md) · [源码 ZIP](https://astra-gallery.andyaipm.chatgpt.site/source.zip)
 
 用一段声音还原球的轨迹，还是把一幅长卷变成可以走进去的街市？这里收录创作者公开分享的 GPT-6.3 Astra 实验。每条记录标出发布账号、时长和原帖，点击标题可读观察问题和同题材练习。
 
@@ -21,22 +21,24 @@
 
 ## 离线使用
 
-下载并解压源码，直接打开 `index.html`。搜索、练习和原创动画都可离线使用。也可以匿名克隆公开的只读 Git 仓库。
+下载并解压源码，直接打开 `index.html`。搜索、练习和原创动画都可离线使用。也可以从 GitHub 克隆项目。
 
 ```sh
-git clone https://astra-gallery.andyaipm.chatgpt.site/git/awesome-gpt-6.3-astra astra-gallery
+git clone https://github.com/AIPMAndy/astra-gallery.git
 cd astra-gallery
 node scripts/build.mjs --check
 ```
 
 重新整理的版本使用独立 Git 历史。若保留着早期副本，请克隆到新目录。运行网页不需要 Node、API Key 或依赖安装。修改数据后用 Node.js 20 或更高版本执行 `node scripts/build.mjs`，再运行上面的检查。
 
+只读镜像也支持匿名克隆，地址为 `https://astra-gallery.andyaipm.chatgpt.site/git/awesome-gpt-6.3-astra`。
+
 ## 数据与参与
 
 - [作品 JSON](data/works.json) 保存原帖、发布时间、首段附件时长、工具标签和双语标题。
 - [主题](data/topics.json) 和[导览](data/routes.json) 组织观看顺序。[练习](data/exercises.json) 给出具体交付物和验收方法。
 - [来源与许可](SOURCES.md) 记录选题和核对范围。[贡献说明](CONTRIBUTING.md) 包括更新、比对与发布方法。
-- 如需纠错或撤下作品，请附上[条目链接和希望的处理方式](https://astra-gallery.andyaipm.chatgpt.site/#report)，联系 [Andy](https://x.com/AIPMAndy)。
+- [推荐案例](https://github.com/AIPMAndy/astra-gallery/issues/new?template=submit.md) · [更正或撤下](https://github.com/AIPMAndy/astra-gallery/issues/new?template=correction.md) · [联系 Andy](https://x.com/AIPMAndy)。GitHub 反馈公开可见，请勿附上私人资料。
 
 本站由 Andy 独立维护，与 OpenAI 无隶属关系。模型使用情况依据发布者陈述。本站原创部分按 [MIT](LICENSE) 开源，第三方内容权利归其权利人。
 

@@ -18,7 +18,7 @@
 
 [MIT](LICENSE) 适用于本站原创代码、程序动画、编辑文字和练习。第三方帖文、影像、声音、商标及外部项目各归其权利人。本站不下载分发、嵌入或自动加载外部作品。访客主动打开链接后适用目标网站的访问和隐私规则。收藏和语言偏好保存在当前浏览器。
 
-发现署名错误、链接失效或希望撤下条目，可用[更正模板](https://astra-gallery.andyaipm.chatgpt.site/#report)联系 [@AIPMAndy](https://x.com/AIPMAndy)。只需条目公开地址及希望的处理方式。无需提供私人材料。
+发现署名错误、链接失效或希望撤下条目，可[提交更正请求](https://github.com/AIPMAndy/astra-gallery/issues/new?template=correction.md)或联系 [@AIPMAndy](https://x.com/AIPMAndy)。只需条目公开地址及希望的处理方式。无需提供私人材料。
 
 ## English
 
@@ -26,4 +26,4 @@ The discovery source was the pinned Flowith CC0 index above. We checked public p
 
 An earlier edition referenced Yihui’s catalog. This edition has its own selection, descriptions, ordering, exercises and artwork. Shared post IDs were excluded against the dated reference snapshot. Neither catalog inclusion nor a credit implies endorsement.
 
-MIT covers original site code, procedural art, editorial text and exercises. Rights in external material stay with their respective holders. There is no third-party media player or automatic loading of linked works. To correct or remove an entry, share the public link and the desired change with [Andy](https://x.com/AIPMAndy). Do not include private material.
+MIT covers original site code, procedural art, editorial text and exercises. Rights in external material stay with their respective holders. There is no third-party media player or automatic loading of linked works. To correct or remove an entry, [open an issue](https://github.com/AIPMAndy/astra-gallery/issues/new?template=correction.md) or share the public link and the desired change with [Andy](https://x.com/AIPMAndy). Do not include private material.
