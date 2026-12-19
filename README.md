@@ -6,6 +6,12 @@
 
 用一段声音还原球的轨迹，还是把一幅长卷变成可以走进去的街市？这里收录创作者公开分享的 GPT-6.3 Astra 实验。每条记录标出发布账号、时长和原帖，点击标题可读观察问题和同题材练习。
 
+## 用一张海报开始
+
+在画布下方选「暮色」「星潮」「和弦」或「流城」，拖动画面进度，换一种配色，点「保存与分享海报」即可免费下载 1920 × 1080 PNG。画面来自本站原创程序，不调用模型。配方只包含场景、进度和色调。打开链接即可接着做，也可以用离线配方码交换画面。
+
+独立站提供可选的团队 AI 创作咨询。摘要和沟通清单只在浏览器中生成，需自行发送。范围、价格、交付时间由双方确认。使用作品库、练习和下载不需要联系作者或付费。
+
 ## 先看哪一组
 
 | 主题导览 | 从这里开始 |
@@ -31,6 +37,8 @@ node scripts/build.mjs --check
 
 重新整理的版本使用独立 Git 历史。若保留着早期副本，请克隆到新目录。运行网页不需要 Node、API Key 或依赖安装。修改数据后用 Node.js 20 或更高版本执行 `node scripts/build.mjs`，再运行上面的检查。
 
+本机测试完整独立站可运行 `node scripts/preview.mjs`，打开 [127.0.0.1 预览](http://127.0.0.1:49363/)。预览链接仅在本机有效。直接打开 `index.html`、嵌入或未确认域名时不显示品牌联系入口，分享使用配方码。
+
 只读镜像也支持匿名克隆，地址为 `https://astra-gallery.andyaipm.chatgpt.site/git/awesome-gpt-6.3-astra`。
 
 ## 数据与参与
@@ -46,4 +54,6 @@ node scripts/build.mjs --check
 
 A bilingual index of GPT-6.3 Astra work, with four curated routes, 30 original practice briefs and a collection of official guides, code projects and reviews. Search for a tool or an account, bookmark entries and export a reading list. Select **EN** in the [gallery](https://astra-gallery.andyaipm.chatgpt.site/) to switch languages.
 
-Open `index.html` locally. The four animated studies are rendered in Canvas with no dependencies. Linked posts open at the source. Model use is self-reported. MIT covers the original code, exercises, writing and artwork. See [provenance](SOURCES.md) and [contribution guidelines](CONTRIBUTING.md).
+Choose a scene, change the palette and frame, then save a free 1920 × 1080 PNG. Share a recipe link or an offline code to let others remix it. Optional team consulting is arranged separately. No inquiries are sent automatically.
+
+Open `index.html` locally or run `node scripts/preview.mjs` to preview the standalone website at [localhost](http://127.0.0.1:49363/en/). The four animated studies are rendered in Canvas with no dependencies. Linked posts open at the source. Model use is self-reported. MIT covers the original code, exercises, writing and artwork. See [provenance](SOURCES.md) and [contribution guidelines](CONTRIBUTING.md).

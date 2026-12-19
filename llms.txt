@@ -1,0 +1,26 @@
+# Astra Gallery
+
+> Independent bilingual index of 175 GPT-6.3 Astra creative posts and 30 original exercises, with a browser poster studio. Curated by Andy; unaffiliated with OpenAI.
+
+## Core
+
+- [Home (zh)](https://astra-gallery.andyaipm.chatgpt.site/): interactive poster studio, curated routes, exercises and source posts.
+- [Home (en)](https://astra-gallery.andyaipm.chatgpt.site/en/): English gallery and studio.
+- [Catalog](https://astra-gallery.andyaipm.chatgpt.site/CATALOG.md): full index of 175 source posts grouped by theme.
+- [Exercises](https://astra-gallery.andyaipm.chatgpt.site/EXERCISES.md): 30 bilingual practice briefs with checks.
+- [Resources](https://astra-gallery.andyaipm.chatgpt.site/RESOURCES.md): official guides, code projects and reviews.
+
+## Original poster studios
+
+- [星潮 / Orbits](https://astra-gallery.andyaipm.chatgpt.site/prints/orbits/): remix palette and frame, download 1920 × 1080 poster.
+- [暮色 / Dusk](https://astra-gallery.andyaipm.chatgpt.site/prints/dusk/): remix palette and frame, download 1920 × 1080 poster.
+- [和弦 / Chord](https://astra-gallery.andyaipm.chatgpt.site/prints/chord/): remix palette and frame, download 1920 × 1080 poster.
+- [流城 / Blocks](https://astra-gallery.andyaipm.chatgpt.site/prints/blocks/): remix palette and frame, download 1920 × 1080 poster.
+
+## Agent discovery
+
+- [AI Catalog](https://astra-gallery.andyaipm.chatgpt.site/.well-known/ai-catalog.json)
+- [AGENTS.md](https://astra-gallery.andyaipm.chatgpt.site/AGENTS.md)
+- [llms-full.txt](https://astra-gallery.andyaipm.chatgpt.site/llms-full.txt)
+- [Sitemap](https://astra-gallery.andyaipm.chatgpt.site/sitemap.xml)
+- [Markdown home](https://astra-gallery.andyaipm.chatgpt.site/index.md)

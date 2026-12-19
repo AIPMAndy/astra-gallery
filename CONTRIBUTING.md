@@ -7,14 +7,19 @@
 1. 在原帖核对账号、版本与视频附件。仅记录公开事实，自己撰写中英文标题。避免转载帖文、原提示词、图片或视频。
 2. 参考 `data/works.json` 现有记录。帖子 ID 保留为字符串，账号不带 @，时间为 UTC，时长取第一个视频附件的整秒。按发布时间倒序排列。分类键见 `data/topics.json`，工具只标帖子确实提到的项目。
 3. 修改导览时检查每组 6 条且不跨组重复。撤下条目时同步调整关联导览。所有原创练习要有中英文任务和验收方法。更新 README 中的统计数字。
-4. 在项目根目录运行下列命令，提交源文件与重新生成的首页和三个 Markdown 索引。打开页面检查搜索、链接、收藏、语言切换及手机布局。
+4. 在项目根目录运行下列命令，提交源文件与重新生成的中英文页面、数据脚本、站点地图和三个 Markdown 索引。打开页面检查搜索、链接、收藏、语言切换及手机布局。
 
 ```sh
 node scripts/build.mjs
 node scripts/build.mjs --check
 node --check assets/app.js
+node --check assets/studio.js
 node --check assets/projection.js
 ```
+
+页面由 `assets/page.html` 和 `scripts/pages.mjs` 生成。修改画面时，可选用 Playwright 与 Chromium 执行 `node scripts/covers.cjs` 更新四张分享封面。浏览和日常构建无需安装依赖。
+
+在 `node scripts/preview.mjs` 提供的地址验证一次配方复现、高清下载、双语切换、摘要修改和剪贴板拒绝。站点域名在 `assets/studio.js` 配置。只有已确认的独立站顶层窗口和指定本机预览显示联系入口。不要在平台限制外链的版本复用独立站分发包。检查部署地址和分享元数据后再对外发布。
 
 ## 核对另一份公开目录
 

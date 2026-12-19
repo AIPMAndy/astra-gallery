@@ -1,3 +1,4 @@
+import { pages } from './pages.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -27,7 +28,14 @@ function title(w) {
       'Invalid ' + lang + ' text',
     );
 }
-const code = ['assets/page.html', 'assets/app.js', 'assets/projection.js', 'assets/style.css']
+const code = [
+  'assets/page.html',
+  'assets/app.js',
+  'assets/projection.js',
+  'assets/style.css',
+  'assets/studio.css',
+  'assets/studio.js',
+]
   .map(file)
   .join('\n');
 assert(
@@ -94,12 +102,7 @@ for (const r of resources) {
   if (r.type === 'official') assert(/(^|\.)(openai|chatgpt)\.com$/.test(u.hostname));
   if (r.type === 'code') assert(u.hostname === 'github.com');
 }
-const template = file('assets/page.html');
-assert.equal(template.split('__DATA__').length, 2);
-write(
-  'index.html',
-  template.replace('__DATA__', () => JSON.stringify(data).replaceAll('<', '\\u003c')),
-);
+pages(file('assets/page.html'), data, check, write);
 let index = '# GPT-6.3 Astra · 作品索引 / Works\n\n';
 index +=
   works.length +

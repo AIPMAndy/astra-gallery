@@ -96,6 +96,30 @@ const projection = (() => {
     fill(c, fade(c, ['#fffac4', '#ffbd69'], 80, 160));
     for (let k = 0; k < 10; k++) fill(c, '#de675a', 0, sunY + k * 8, 800, k * 0.52);
     c.restore();
+    // Faint upper cloud ribbons and migrating silhouettes give a sense of scale.
+    const weather = rand(523);
+    for (let i = 0; i < 28; i++) {
+      const x = weather() * 890 - 80 + t * 1.4,
+        y = 80 + weather() * 100;
+      const mist = c.createLinearGradient(x, y, x + 140, y);
+      mist.addColorStop(0, '#ffe1bd00');
+      mist.addColorStop(0.5, '#ffe1bd4d');
+      mist.addColorStop(1, '#ffe1bd00');
+      fill(c, mist, x, y, 140, weather() * 1.8 + 0.45);
+    }
+    for (let i = 0; i < 8; i++) {
+      const x = 178 + weather() * 197 + 5 * t,
+        y = 61 + weather() * 65 + 6 * sin(t * 0.65 + i),
+        r = 1 + weather() * 4;
+      c.beginPath();
+      c.moveTo(x - r * 1.7, y - r * 0.7);
+      c.quadraticCurveTo(x - r * 0.5, y - r * 0.4, x, y + r * 0.52);
+      c.quadraticCurveTo(x + r * 0.3, y - r * 0.35, x + r * 1.7, y - r * 0.85);
+      c.quadraticCurveTo(x + r * 0.8, y - r * 0.9, x, y + r * 0.06);
+      c.quadraticCurveTo(x - r * 0.8, y - r * 0.95, x - r * 1.7, y - r * 0.7);
+      c.fillStyle = '#260d2dcc';
+      c.fill();
+    }
     for (let j = 0; j < 70; j++) {
       let f = j / 69;
       c.beginPath();
@@ -178,11 +202,13 @@ const projection = (() => {
       }
   }
   // Thumbnails use the very same renderer as the film, sampled at a fixed time.
-  function render(canvas, id, t = 0, preview = false) {
-    let width = Math.min(
-      Math.floor(canvas.clientWidth * min(window.devicePixelRatio || 1, 2)),
-      preview ? 700 : 1680,
-    );
+  function render(canvas, id, t = 0, preview = false, tone = 0, outputWidth = 0) {
+    let width =
+      outputWidth ||
+      Math.min(
+        Math.floor(canvas.clientWidth * min(window.devicePixelRatio || 1, 2)),
+        preview ? 700 : 1680,
+      );
     if (!width) return;
     const height = Math.round((width * 9) / 16);
     if (canvas.width !== width || canvas.height !== height) {
@@ -192,6 +218,18 @@ const projection = (() => {
     const c = canvas.getContext('2d');
     c.setTransform(width / 800, 0, 0, height / 450, 0, 0);
     [orbit, dunes, wave, city][id](c, t, preview);
+    if (tone) {
+      c.save();
+      c.globalCompositeOperation = 'color';
+      c.globalAlpha = 0.82;
+      fill(
+        c,
+        tone === 1
+          ? fade(c, ['#728cfc', '#3e85d6', '#174753'])
+          : fade(c, ['#ffca72', '#fe7942', '#db4433']),
+      );
+      c.restore();
+    }
   }
   return { render };
 })();

@@ -1,55 +1,77 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="__LANG__">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="dark">
-  <title>GPT-6.3 Astra 作品集 · Astra Gallery</title>
-  <meta name="description" content="从代码动画、三维场景到声音和游戏。Andy 独立整理 GPT-6.3 Astra 原帖、双语练习和开发资料。A bilingual guide to creative experiments with GPT-6.3 Astra.">
-  <link rel="icon" href="assets/mark.svg">
-  <link rel="stylesheet" href="assets/style.css">
+  <meta name="theme-color" content="#0b0c10">
+  __META__
+  <link rel="icon" href="__ROOT__assets/mark.svg">
+  <link rel="stylesheet" href="__ROOT__assets/style.css">
+  <link rel="stylesheet" href="__ROOT__assets/studio.css">
 </head>
 <body>
+  <a class="skip" id="skip" href="#browse">__SKIP__</a>
   <header><div class="frame top">
-    <a class="brand" href="#works"><img src="assets/mark.svg" width="30" height="30" alt="">Astra Gallery</a>
-    <nav id="nav"></nav>
+    <a class="brand" href="__ROOT__index.html"><img src="__ROOT__assets/mark.svg" width="30" height="30" alt="">Astra Gallery</a>
+    <nav id="nav" aria-label="__NAV__"></nav>
     <div class="controls"><button id="lang"></button><a href="#about" id="code" class="btn"></a></div>
   </div></header>
   <main>
     <section class="cover">
       <div class="frame hero">
-        <canvas id="sky" aria-hidden="true"></canvas>
         <div class="intro">
-          <div class="eyebrow">CREATIVE INDEX &nbsp; / &nbsp; BY ANDY</div>
-          <h1>GPT-6.3 <i>Astra</i></h1>
-          <p id="deck"></p>
+          <div id="kicker" class="eyebrow">ASTRA GALLERY &nbsp; / &nbsp; BY ANDY</div>
+          <h1>GPT-6.3 <i>Astra</i><span id="line">__HERO__</span></h1>
+          <p id="deck">__DECK__</p>
           <div class="stats" id="stats"></div>
-          <a class="btn primary" id="watch" href="#film"></a>
         </div>
-        <div class="sceneCtrls" id="sceneCtrls"></div>
+        <section id="studio" aria-label="__STUDIO__">
+          <figure id="art">
+            <canvas id="sky" role="img"></canvas>
+            <figcaption id="caption"></figcaption>
+            <div id="transport"></div>
+          </figure>
+          <div id="sceneCtrls"></div>
+          <div class="adjust">
+            <label for="phase" id="phaseLabel"></label>
+            <input id="phase" min="0" max="120" step="1" type="range" value="42">
+            <span id="palette"></span>
+          </div>
+        </section>
+        <div class="heroAction">
+          <button class="btn primary" id="make" data-act="make"></button>
+          <a class="link" id="watch" href="#film"></a>
+          <div id="mixNote" role="status"></div>
+        </div>
       </div>
     </section>
-    <div class="frame" id="browse">
-      <section id="walks"></section>
+    <div class="frame" id="browse" tabindex="-1">
       <section id="library">
         <div id="headRow"></div>
         <div id="tools"></div>
         <div id="filters" class="tabs"></div>
+        <section id="walks"></section>
         <div id="summary" role="status"></div>
-        <div id="results"></div>
+        <div id="results">__SAMPLES__</div>
         <div id="more"></div>
       </section>
+      <aside id="services"></aside>
     </div>
   </main>
-  <footer class="frame" id="footer"></footer>
+  <nav class="frame" id="agent-discovery" aria-label="Agent discovery" style="display:flex;flex-wrap:wrap;gap:10px;padding:18px 0;font-size:13px;line-height:1.6">
+    <a href="__ROOT__llms.txt">llms.txt</a><span>·</span><a href="__ROOT__AGENTS.md">AGENTS.md</a><span>·</span><a href="__ROOT__.well-known/ai-catalog.json">AI Catalog</a><span>·</span><a href="index.md">Markdown</a><span>·</span><a href="__ROOT__sitemap.xml">Sitemap</a>
+  </nav>
+  <footer class="frame" id="footer">__AGENT_LINKS__</footer>
   <dialog id="popup" aria-labelledby="title">
     <form method="dialog"><button class="close" value="close" aria-label="关闭 / Close">×</button></form>
     <div id="inner"></div>
   </dialog>
   <div id="toast" role="status"></div>
-  <noscript>请打开 JavaScript 浏览作品，或阅读 <a href="CATALOG.md">作品目录</a> 和 <a href="EXERCISES.md">练习</a>。</noscript>
-  <script type="application/json" id="data">__DATA__</script>
-  <script src="assets/projection.js"></script>
-  <script src="assets/app.js"></script>
+  <noscript>__NOSCRIPT__</noscript>
+  <script src="__ROOT__assets/catalog.js"></script>
+  <script src="__ROOT__assets/projection.js"></script>
+  <script src="__ROOT__assets/studio.js"></script>
+  <script src="__ROOT__assets/app.js"></script>
 </body>
 </html>

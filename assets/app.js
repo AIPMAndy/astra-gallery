@@ -1,7 +1,8 @@
 'use strict';
 const $ = (id) => document.getElementById(id);
-const { works, topics, routes, exercises, resources } = JSON.parse($('data').textContent);
+const { works, topics, routes, exercises, resources } = galleryData;
 const icons = {
+  download: 'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
   save: 'M6 3h12v18l-6-4-6 4z',
   out: 'M5 19 19 5M6 5h13v13',
   right: 'M5 12h14m-6-6 6 6-6 6',
@@ -55,7 +56,8 @@ const put = (key, value) => {
   }
 };
 const saved = new Set([].concat(get('stars', [])).filter((id) => works.some((w) => w.id === id)));
-let lang = get('locale', 'zh') === 'en' ? 'en' : 'zh';
+let lang =
+  pathLanguage === 'en' || (sceneFromPath === -1 && get('locale', 'zh') === 'en') ? 'en' : 'zh';
 const t = (zh, en) => (lang === 'zh' ? zh : en);
 const label = (obj) => esc(obj[lang]);
 const ext = (href, text, cls = 'link') =>
@@ -83,6 +85,7 @@ const pages = () => ({
   lab: t('原创练习', 'Exercises'),
   read: t('资料库', 'Resources'),
   saved: t('收藏', 'Saved'),
+  ...(channels ? { consult: t('联系 Andy', 'Contact Andy') } : {}),
 });
 const kinds = () => ({
   official: t('官方指南', 'Official guides'),
@@ -126,14 +129,35 @@ function nav() {
 }
 function chrome() {
   document.documentElement.lang = t('zh-CN', 'en');
-  document.title = t('GPT-6.3 Astra 作品集', 'GPT-6.3 Astra creative index') + ' · Astra Gallery';
+  const scene = sceneFromPath >= 0 ? names()[sceneFromPath] : '';
+  document.title =
+    (scene ? scene + ' · ' : '') +
+    t('GPT-6.3 Astra 创意作品集', 'GPT-6.3 Astra creative gallery') +
+    ' · Astra Gallery';
   nav();
   $('code').innerHTML = svg('code') + t('开源代码', 'Source');
   $('lang').innerHTML = svg('globe') + t('EN', '中文');
-  $('deck').textContent = t(
-    '看看创作者如何用 Astra 做动画、写音乐、搭建互动世界。',
-    'A field guide to moving images, music and interactive worlds made with Astra.',
-  );
+  studioHeader();
+  $('lang').setAttribute('aria-label', t('Switch to English', '切换至中文'));
+  document.querySelector('meta[name="description"]').content = scene
+    ? t(
+        '调整配色和画面进度，把「' + scene + '」变成你的 1920 × 1080 海报。自由下载、分享配方。',
+        'Remix ' +
+          scene +
+          ' with a palette and frame. Download your 1920 × 1080 poster and share the settings.',
+      )
+    : t(
+        '浏览 ' +
+          works.length +
+          ' 条 GPT-6.3 Astra 创作原帖与 ' +
+          exercises.length +
+          ' 组原创练习。调整画面，免费生成高清海报。',
+        'Browse ' +
+          works.length +
+          ' GPT-6.3 Astra posts and ' +
+          exercises.length +
+          ' bilingual exercises. Make and share your own high-resolution print.',
+      );
   $('stats').innerHTML = [
     [works.length, t('个案例', 'works')],
     [uniq(works.map((w) => w.by.toLowerCase())).length, t('个账号', 'accounts')],
@@ -141,8 +165,6 @@ function chrome() {
   ]
     .map(([n, k]) => '<span><b>' + n + '</b>' + k + '</span>')
     .join('');
-  $('watch').innerHTML =
-    svg('play') + t('播放本站原创', 'Play our film') + ' <span class="time">00:48</span>';
   $('walks').innerHTML =
     '<div class="sectionLabel"><h2>' +
     t('主题导览', 'Curated trails') +
@@ -178,9 +200,11 @@ function chrome() {
     origin +
     'source.zip">' +
     t('下载源码', 'Source ZIP') +
-    ' ↓</a></div>';
-  sceneButtons();
-  redraw();
+    ' ↓</a><a href="#privacy">' +
+    t('隐私', 'Privacy') +
+    '</a></div>' +
+    contacts();
+  setSceneButtons();
 }
 const colors = [
   '#74dcc2',
@@ -250,7 +274,7 @@ function controls() {
     ? t('搜索文档、项目或网站', 'Search resources or sites')
     : lab
       ? t('搜索练习与要求', 'Search the briefs')
-      : t('搜索作品、@账号、工具，例如 Blender', 'Find work, @account or tool, e.g. Blender');
+      : t('搜索作品、@账号或工具', 'Find a work, @account or tool');
   const search =
     '<label class="search">' +
     svg('search') +
@@ -398,6 +422,7 @@ function show() {
   if (order === 'fast') view.sort((a, b) => a.seconds - b.seconds);
   if (order === 'slow') view.sort((a, b) => b.seconds - a.seconds);
   if (order === 'author') view.sort((a, b) => a.by.localeCompare(b.by));
+  $('walks').hidden = !!(route || page !== 'works' || query || filter || lengthFilter || order);
   $('total').textContent =
     view.length + (route || source.length === view.length ? '' : ' / ' + source.length);
   const blurb = read
@@ -515,11 +540,20 @@ function brief(p) {
     btn('copy-brief', svg('copy') + t('复制完整提示词', 'Copy prompt'), 'btn primary') +
     copy('url', t('复制链接', 'Share')) +
     '</div>' +
+    (practiceIds.includes(p.id)
+      ? '<a class="link textLink" href="#mix/AS1-' +
+        scenes[practiceIds.indexOf(p.id)] +
+        '-42-0">' +
+        t('在画布试一试', 'Try a related study') +
+        ' ↗</a>'
+      : '') +
     '<div class="dim">' +
     t(
       '本站独立编写，未收录原帖提示词。实际结果依工具和输入而异。',
       'Original brief for this site. Results depend on your tools and input.',
     ) +
+    '</div><div class="action">' +
+    consultButton() +
     '</div>'
   );
 }
@@ -537,8 +571,10 @@ function about() {
     '<a class="btn" href="' +
     origin +
     'source.zip">' +
-    t('下载源码 ZIP', 'Source ZIP') +
-    ' ↓</a><a class="btn" href="data/works.json" download>' +
+    t('已发布版源码 ZIP', 'Released source ZIP') +
+    ' ↓</a><a class="btn" href="' +
+    esc(new URL('../data/works.json', document.querySelector('script[src$="app.js"]').src).href) +
+    '" download>' +
     t('作品数据', 'Works') +
     ' JSON ↓</a></div>' +
     '<h3>' +
@@ -572,7 +608,8 @@ function about() {
     ext(github + '/blob/main/SOURCES.md', t('来源明细', 'Provenance'), 'btn') +
     '<a href="#report" class="btn">' +
     t('更正或撤下', 'Request removal') +
-    '</a></div></div>'
+    '</a></div></div>' +
+    contacts()
   );
 }
 function report(w) {
@@ -592,9 +629,12 @@ function report(w) {
       'btn primary',
     ) +
     copy('report', t('复制模板', 'Copy request')) +
-    ext('https://x.com/AIPMAndy', '@AIPMAndy', 'btn') +
+    (channels ? ext('https://x.com/AIPMAndy', '@AIPMAndy', 'btn') : '') +
     '</div><p class="dim">' +
-    t('GitHub 反馈公开可见。复制模板不会自动发送。', 'GitHub issues are public. Copying does not send a message.') +
+    t(
+      'GitHub 反馈公开可见。复制模板不会自动发送。',
+      'GitHub issues are public. Copying does not send a message.',
+    ) +
     '</p>'
   );
 }
@@ -607,29 +647,17 @@ function reportText(w) {
 }
 const popup = $('popup');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
-let heroId = 0,
-  heroTime = 0,
-  playing = !motion.matches,
+let heroId = sceneFromPath === -1 ? 1 : sceneFromPath,
+  heroTime = 4.2,
+  tone = 0,
+  edited = false,
+  mixError = false,
+  playing = false,
   filmTime = 0,
   running = false,
   visible = true,
   raf,
   stamp = 0;
-function sceneButtons() {
-  $('sceneCtrls').innerHTML =
-    '<span class="label">0' +
-    (heroId + 1) +
-    ' / 04 &nbsp; ' +
-    names()[heroId] +
-    '</span>' +
-    arrow('prev', 'prev', t('上一幕', 'Previous scene')) +
-    arrow(
-      'pause',
-      playing ? 'pause' : 'play',
-      playing ? t('暂停背景', 'Pause backdrop') : t('播放背景', 'Play backdrop'),
-    ) +
-    arrow('next', 'next', t('下一幕', 'Next scene'));
-}
 function film() {
   return (
     '<canvas id="movie" role="img" aria-label="' +
@@ -670,7 +698,7 @@ function redraw() {
     return;
   }
   if (document.querySelector('.cover').hidden) return;
-  projection.render($('sky'), heroId, heroTime);
+  projection.render($('sky'), heroId, heroTime, false, tone);
   document
     .querySelectorAll('[data-scene]')
     .forEach((c) => projection.render(c, Number(c.dataset.scene), 1.5, true));
@@ -691,8 +719,9 @@ function tick(time) {
       if (filmTime === 48) running = false;
       drawFilm();
     } else {
-      heroTime += dt * 0.55;
-      projection.render($('sky'), heroId, heroTime);
+      heroTime = (heroTime + dt) % 12;
+      $('phase').value = Math.round(heroTime * 10);
+      projection.render($('sky'), heroId, heroTime, false, tone);
     }
   }
   raf = requestAnimationFrame(tick);
@@ -707,8 +736,8 @@ new IntersectionObserver(([e]) => {
   schedule();
 }).observe($('sky'));
 motion.addEventListener('change', () => {
-  playing = !motion.matches;
-  sceneButtons();
+  playing = false;
+  setSceneButtons();
   schedule();
 });
 document.addEventListener('visibilitychange', schedule);
@@ -716,29 +745,46 @@ window.addEventListener('resize', redraw);
 function openModal(type, id) {
   detail = (type === 'brief' ? exercises : works).find((w) => w.id === id);
   const player = type === 'film';
-  let html =
-    type === 'about'
-      ? about()
-      : type === 'report'
-        ? report(detail)
-        : player
-          ? film()
-          : !detail
-            ? ''
-            : type === 'brief'
-              ? brief(detail)
-              : renderDetail(detail);
-  if (!html) {
-    location.replace('#works');
-    return;
+  if (playing || heroTime !== Math.round(heroTime * 10) / 10) {
+    playing = false;
+    heroTime = Math.round(heroTime * 10) / 10;
+    setSceneButtons();
+    redraw();
   }
+  let html;
+  if (type === 'about') html = about();
+  else if (type === 'report') html = report(detail);
+  else if (type === 'privacy') html = privacy();
+  else if (type === 'consult' && channels) html = consultPanel();
+  else if (type === 'print') html = printResult();
+  else if (player) html = film();
+  else if (detail && type === 'brief') html = brief(detail);
+  else if (detail && type === 'work') html = renderDetail(detail);
+  else
+    html =
+      modalTitle('ASTRA GALLERY', t('该链接已失效', 'Link unavailable')) +
+      '<p>' +
+      t(
+        '请返回作品库搜索，或从首页挑一张新画面。',
+        'Search the gallery or pick a new scene from the home page.',
+      ) +
+      '</p><div class="action"><a class="btn" href="#works">' +
+      t('返回作品库', 'Browse works') +
+      '</a></div>';
   popup.classList.toggle('film', player);
+  discardPrint();
   $('inner').innerHTML = html;
   if (!popup.open) {
     focusAnchor = document.activeElement;
     popup.showModal();
   }
   popup.scrollTop = 0;
+  if (type === 'print') {
+    preparePrint();
+    measure('result');
+  }
+  if (type === 'consult' && channels) prepareRequest();
+  popup.querySelector('button.close').focus({ preventScroll: true });
   if (player) {
     running = true;
     filmTime = 0;
@@ -756,15 +802,28 @@ let baseHash = '#works';
 function go() {
   const hash = location.hash || '#works';
   const [type, id] = hash.slice(1).split('/');
-  if (['about', 'film', 'work', 'report', 'brief'].includes(type)) {
+  if (['about', 'film', 'work', 'report', 'brief', 'privacy', 'print', 'consult'].includes(type)) {
     if (!lastHash) {
       chrome();
       controls();
+      redraw();
     }
     openModal(type, id);
   } else {
     if (popup.open) popup.close();
     const samePage = lastHash && baseHash === hash;
+    mixError = false;
+    if (type === 'mix') {
+      mixError = !readMix(id);
+      if (mixError) {
+        heroId = 1;
+        heroTime = 4.2;
+        tone = 0;
+        playing = false;
+      }
+      edited = false;
+      startRecipe = recipeCode();
+    }
     baseHash = hash;
     page = Object.hasOwn(pages(), type) ? type : 'works';
     route = type === 'trail' ? routes.find((r) => r.id === id) : null;
@@ -773,11 +832,20 @@ function go() {
     controls();
     redraw();
     if (!samePage) window.scrollTo(0, 0);
+    if (type === 'browse') {
+      $('browse').focus();
+      $('browse').scrollIntoView();
+    }
     schedule();
   }
   lastHash = hash;
 }
 popup.addEventListener('close', () => {
+  if (popup.open) return;
+  discardPrint();
+  $('inner').replaceChildren();
+  document.body.append($('toast'));
+  $('toast').textContent = '';
   if (location.hash !== baseHash) {
     history.replaceState(null, '', baseHash);
     lastHash = baseHash;
@@ -792,12 +860,25 @@ popup.addEventListener('click', (e) => {
     popup.close();
 });
 window.addEventListener('hashchange', go);
-async function copyText(value) {
+async function copyText(value, eventName = '') {
   try {
     await navigator.clipboard.writeText(value);
+    if (eventName) measure(eventName);
     notify(t('已复制', 'Copied'));
   } catch {
-    window.prompt(t('请手动复制', 'Copy this text'), value);
+    const host = popup.open ? $('inner') : $('footer');
+    $('manual')?.remove();
+    const fallback = document.createElement('div');
+    fallback.id = 'manual';
+    fallback.innerHTML =
+      '<label for="manualText">' +
+      t('浏览器不允许复制，请手动选择下方内容。', 'Clipboard unavailable. Select the text below.') +
+      '</label><textarea readonly id="manualText"></textarea>' +
+      btn('dismiss', t('关闭', 'Close'));
+    host.append(fallback);
+    $('manualText').value = value;
+    $('manualText').focus();
+    $('manualText').select();
   }
 }
 function exportSaved() {
@@ -822,12 +903,42 @@ $('lang').onclick = () => {
   put('locale', lang);
   chrome();
   controls();
+  redraw();
   if (popup.open) go();
 };
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button,a');
   if (!b) return;
-  const { act, star: id, filter: k } = b.dataset;
+  const { act, star: id, filter: k, preset, tone: color } = b.dataset;
+  if (b.matches('nav a[href="#works"]') && page === 'works' && !route) {
+    e.preventDefault();
+    $('browse').scrollIntoView();
+    $('q')?.focus({ preventScroll: true });
+    return;
+  }
+  if (preset !== undefined || color !== undefined || act === 'pause') {
+    if (preset !== undefined) {
+      heroId = Number(preset);
+      heroTime = 4.2;
+    }
+    if (color !== undefined) tone = Number(color);
+    playing = act === 'pause' ? !playing : false;
+    markEdit();
+    setSceneButtons();
+    redraw();
+    schedule();
+    document
+      .querySelector(
+        preset !== undefined
+          ? '[data-preset="' + preset + '"]'
+          : color !== undefined
+            ? '[data-tone="' + color + '"]'
+            : '[data-act=pause]',
+      )
+      .focus({ preventScroll: true });
+    return;
+  }
+
   if (id) {
     saved.has(id) ? saved.delete(id) : saved.add(id);
     put('stars', [...saved]);
@@ -862,25 +973,24 @@ document.addEventListener('click', (e) => {
     else notify(t('请先清空筛选', 'Reset filters first'));
   }
   if (act === 'copy-clone') copyText(clone);
-  if (act === 'copy-url') copyText(origin + location.hash);
+  if (act === 'copy-url') copyText(siteLink(location.hash));
+  if (act === 'make') {
+    location.hash = 'print';
+  }
+
+  if (act === 'recipe') copyText(recipeLink(), 'recipe_copied');
+  if (act === 'native') sharePrint();
+  if (act === 'wechat' && channels) copyText(channels.wechat, 'wechat_copied');
+  if (act === 'request' && channels && $('requestText').textContent)
+    copyText($('requestText').textContent, 'inquiry_copied');
+  if (act === 'checklist' && channels && $('requestText').textContent) saveChecklist();
+  if (act === 'dismiss') $('manual')?.remove();
   if (act === 'copy-report') copyText(reportText(detail));
   if (act === 'copy-brief')
     copyText(
       detail.brief[lang] + '\n\n' + t('验收要求', 'Acceptance check') + '\n' + detail.check[lang],
+      'brief_copied',
     );
-  if (['next', 'prev', 'pause'].includes(act)) {
-    if (act === 'pause') playing = !playing;
-    else {
-      heroId = (heroId + (act === 'next' ? 1 : 3)) % 4;
-      heroTime = 0;
-    }
-    sceneButtons();
-    redraw();
-    schedule();
-    $('sceneCtrls')
-      .querySelector('[data-act=' + act + ']')
-      .focus({ preventScroll: true });
-  }
   if (act === 'run') {
     if (filmTime >= 48) filmTime = 0;
     running = !running;
@@ -893,4 +1003,17 @@ document.addEventListener('click', (e) => {
     schedule();
   }
 });
+
+$('phase').oninput = (e) => {
+  heroTime = Number(e.target.value) / 10;
+  if (playing) {
+    playing = false;
+    setSceneButtons();
+    schedule();
+  }
+  markEdit();
+  projection.render($('sky'), heroId, heroTime, false, tone);
+};
+let startRecipe = recipeCode();
+measure('visit');
 go();

@@ -1,0 +1,181 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Astra Gallery",
+    "identifier": "astra-gallery.andyaipm.chatgpt.site"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:astra-gallery:page:home",
+      "displayName": "GPT-6.3 Astra 创意作品集 · Astra Gallery",
+      "type": "text/html",
+      "url": "https://astra-gallery.andyaipm.chatgpt.site/",
+      "description": "浏览 175 条 GPT-6.3 Astra 创作原帖与 30 组原创练习。调整画面，免费生成高清海报。",
+      "representations": [
+        {
+          "type": "text/markdown",
+          "url": "https://astra-gallery.andyaipm.chatgpt.site/index.md"
+        }
+      ]
+    },
+    {
+      "identifier": "urn:air:astra-gallery:page:en:",
+      "displayName": "GPT-6.3 Astra creative gallery · Astra Gallery",
+      "type": "text/html",
+      "url": "https://astra-gallery.andyaipm.chatgpt.site/en/",
+      "description": "Browse 175 GPT-6.3 Astra posts and 30 bilingual exercises. Make and share your own high-resolution print.",
+      "representations": [
+        {
+          "type": "text/markdown",
+          "url": "https://astra-gallery.andyaipm.chatgpt.site/en/index.md"
+        }
+      ]
+    },
+    {
+      "identifier": "urn:air:astra-gallery:page:prints:orbits:",
+      "displayName": "星潮 · GPT-6.3 Astra 创意作品集 · Astra Gallery",
+      "type": "text/html",
+      "url": "https://astra-gallery.andyaipm.chatgpt.site/prints/orbits/",
+      "description": "调整配色和画面进度，把「星潮」变成你的 1920 × 1080 海报。自由下载、分享配方。",
+      "representations": [
+        {
+          "type": "text/markdown",
+          "url": "https://astra-gallery.andyaipm.chatgpt.site/prints/orbits/index.md"
+        }
+      ]
+    },
+    {
+      "identifier": "urn:air:astra-gallery:page:en:prints:orbits:",
+      "displayName": "Orbits · GPT-6.3 Astra creative gallery · Astra Gallery",
+      "type": "text/html",
+      "url": "https://astra-gallery.andyaipm.chatgpt.site/en/prints/orbits/",
+      "description": "Remix Orbits with a palette and frame. Download your 1920 × 1080 poster and share the settings.",
+      "representations": [
+        {
+          "type": "text/markdown",
+          "url": "https://astra-gallery.andyaipm.chatgpt.site/en/prints/orbits/index.md"
+        }
+      ]
+    },
+    {
+      "identifier": "urn:air:astra-gallery:page:prints:dusk:",
+      "displayName": "暮色 · GPT-6.3 Astra 创意作品集 · Astra Gallery",
+      "type": "text/html",
+      "url": "https://astra-gallery.andyaipm.chatgpt.site/prints/dusk/",
+      "description": "调整配色和画面进度，把「暮色」变成你的 1920 × 1080 海报。自由下载、分享配方。",
+      "representations": [
+        {
+          "type": "text/markdown",
+          "url": "https://astra-gallery.andyaipm.chatgpt.site/prints/dusk/index.md"
+        }
+      ]
+    },
+    {
+      "identifier": "urn:air:astra-gallery:page:en:prints:dusk:",
+      "displayName": "Dusk · GPT-6.3 Astra creative gallery · Astra Gallery",
+      "type": "text/html",
+      "url": "https://astra-gallery.andyaipm.chatgpt.site/en/prints/dusk/",
+      "description": "Remix Dusk with a palette and frame. Download your 1920 × 1080 poster and share the settings.",
+      "representations": [
+        {
+          "type": "text/markdown",
+          "url": "https://astra-gallery.andyaipm.chatgpt.site/en/prints/dusk/index.md"
+        }
+      ]
+    },
+    {
+      "identifier": "urn:air:astra-gallery:page:prints:chord:",
+      "displayName": "和弦 · GPT-6.3 Astra 创意作品集 · Astra Gallery",
+      "type": "text/html",
+      "url": "https://astra-gallery.andyaipm.chatgpt.site/prints/chord/",
+      "description": "调整配色和画面进度，把「和弦」变成你的 1920 × 1080 海报。自由下载、分享配方。",
+      "representations": [
+        {
+          "type": "text/markdown",
+          "url": "https://astra-gallery.andyaipm.chatgpt.site/prints/chord/index.md"
+        }
+      ]
+    },
+    {
+      "identifier": "urn:air:astra-gallery:page:en:prints:chord:",
+      "displayName": "Chord · GPT-6.3 Astra creative gallery · Astra Gallery",
+      "type": "text/html",
+      "url": "https://astra-gallery.andyaipm.chatgpt.site/en/prints/chord/",
+      "description": "Remix Chord with a palette and frame. Download your 1920 × 1080 poster and share the settings.",
+      "representations": [
+        {
+          "type": "text/markdown",
+          "url": "https://astra-gallery.andyaipm.chatgpt.site/en/prints/chord/index.md"
+        }
+      ]
+    },
+    {
+      "identifier": "urn:air:astra-gallery:page:prints:blocks:",
+      "displayName": "流城 · GPT-6.3 Astra 创意作品集 · Astra Gallery",
+      "type": "text/html",
+      "url": "https://astra-gallery.andyaipm.chatgpt.site/prints/blocks/",
+      "description": "调整配色和画面进度，把「流城」变成你的 1920 × 1080 海报。自由下载、分享配方。",
+      "representations": [
+        {
+          "type": "text/markdown",
+          "url": "https://astra-gallery.andyaipm.chatgpt.site/prints/blocks/index.md"
+        }
+      ]
+    },
+    {
+      "identifier": "urn:air:astra-gallery:page:en:prints:blocks:",
+      "displayName": "Blocks · GPT-6.3 Astra creative gallery · Astra Gallery",
+      "type": "text/html",
+      "url": "https://astra-gallery.andyaipm.chatgpt.site/en/prints/blocks/",
+      "description": "Remix Blocks with a palette and frame. Download your 1920 × 1080 poster and share the settings.",
+      "representations": [
+        {
+          "type": "text/markdown",
+          "url": "https://astra-gallery.andyaipm.chatgpt.site/en/prints/blocks/index.md"
+        }
+      ]
+    },
+    {
+      "identifier": "urn:air:astra-gallery:doc:llms-txt",
+      "displayName": "Astra Gallery · llms.txt",
+      "type": "text/markdown",
+      "url": "https://astra-gallery.andyaipm.chatgpt.site/llms.txt",
+      "description": "AgentReady discovery and machine-readable documentation for Astra Gallery."
+    },
+    {
+      "identifier": "urn:air:astra-gallery:doc:llms-full-txt",
+      "displayName": "Astra Gallery · llms-full.txt",
+      "type": "text/markdown",
+      "url": "https://astra-gallery.andyaipm.chatgpt.site/llms-full.txt",
+      "description": "AgentReady discovery and machine-readable documentation for Astra Gallery."
+    },
+    {
+      "identifier": "urn:air:astra-gallery:doc:agents-md",
+      "displayName": "Astra Gallery · AGENTS.md",
+      "type": "text/markdown",
+      "url": "https://astra-gallery.andyaipm.chatgpt.site/AGENTS.md",
+      "description": "AgentReady discovery and machine-readable documentation for Astra Gallery."
+    },
+    {
+      "identifier": "urn:air:astra-gallery:doc:catalog-md",
+      "displayName": "Astra Gallery · CATALOG.md",
+      "type": "text/markdown",
+      "url": "https://astra-gallery.andyaipm.chatgpt.site/CATALOG.md",
+      "description": "AgentReady discovery and machine-readable documentation for Astra Gallery."
+    },
+    {
+      "identifier": "urn:air:astra-gallery:doc:exercises-md",
+      "displayName": "Astra Gallery · EXERCISES.md",
+      "type": "text/markdown",
+      "url": "https://astra-gallery.andyaipm.chatgpt.site/EXERCISES.md",
+      "description": "AgentReady discovery and machine-readable documentation for Astra Gallery."
+    },
+    {
+      "identifier": "urn:air:astra-gallery:doc:resources-md",
+      "displayName": "Astra Gallery · RESOURCES.md",
+      "type": "text/markdown",
+      "url": "https://astra-gallery.andyaipm.chatgpt.site/RESOURCES.md",
+      "description": "AgentReady discovery and machine-readable documentation for Astra Gallery."
+    }
+  ]
+}
