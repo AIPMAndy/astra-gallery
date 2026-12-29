@@ -57,3 +57,7 @@ A bilingual index of GPT-6.3 Astra work, with four curated routes, 30 original p
 Choose a scene, change the palette and frame, then save a free 1920 × 1080 PNG. Share a recipe link or an offline code to let others remix it. Optional team consulting is arranged separately. No inquiries are sent automatically.
 
 Open `index.html` locally or run `node scripts/preview.mjs` to preview the standalone website at [localhost](http://127.0.0.1:49363/en/). The four animated studies are rendered in Canvas with no dependencies. Linked posts open at the source. Model use is self-reported. MIT covers the original code, exercises, writing and artwork. See [provenance](SOURCES.md) and [contribution guidelines](CONTRIBUTING.md).
+
+---
+
+微信：`AIPMAndy` · 公司官网：[www.a6no1.cn](https://www.a6no1.cn/) · 个人官网：[metaver.vip](https://metaver.vip/)
